@@ -25,6 +25,9 @@ jobs:
     container: texlive/texlive:latest
     env:
       TZ: America/Los_Angeles
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Install git (for the commit stamp)
         run: apt-get update -qq && apt-get install -y -qq git > /dev/null
