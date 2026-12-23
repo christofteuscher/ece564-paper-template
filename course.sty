@@ -1,0 +1,67 @@
+% course.sty: recipe and bullets boxes for the ECE 564 paper template.
+%
+% Adapted, with permission, from John Lipor's research paper template
+% (Electrical and Computer Engineering, Portland State University).
+%
+%   \begin{recipe}[title] ... \end{recipe}
+%       What a paragraph or section is for and how to build it. Guidance only.
+%   \begin{bullets}[title] \item ... \end{bullets}
+%       Your own notes for one paragraph: the material an AI tool may draft
+%       from. Keep them after the prose exists; they are part of your process
+%       evidence and are printed while \showbullets is true.
+%
+% The switches are set in main.tex before this file is loaded:
+%   \showrecipestrue / \showrecipesfalse   the teal guidance boxes
+%   \showbulletstrue / \showbulletsfalse   the orange boxes with your notes
+% \coursematerialfalse turns both off, for the version you send to the venue.
+% Turn both off to check the length of the paper against the page limit.
+%
+% Each \begin{recipe}, \end{recipe}, \begin{bullets}, and \end{bullets} must
+% stand on a line of its own.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{course}[2026/11/30 ECE 564 recipe and bullets boxes]
+
+\RequirePackage{xcolor}
+\RequirePackage{comment}
+\RequirePackage{enumitem}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\ifcoursematerial\else
+  \showrecipesfalse
+  \showbulletsfalse
+\fi
+
+\ifshowrecipes
+  \newenvironment{recipe}[1][]{%
+    \begin{tcolorbox}[
+      breakable,
+      colback=teal!6!white, colframe=teal!55!black,
+      fonttitle=\bfseries\small\sffamily,
+      title={Recipe\if\relax\detokenize{#1}\relax\else: \normalfont\small #1\fi},
+      left=4pt, right=4pt, top=2pt, bottom=2pt,
+      before upper={\normalfont\small\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}},
+      before skip=6pt, after skip=6pt]%
+  }{\end{tcolorbox}}
+\else
+  \excludecomment{recipe}
+\fi
+
+\ifshowbullets
+  \newenvironment{bullets}[1][]{%
+    \begin{tcolorbox}[
+      breakable,
+      colback=orange!8!white, colframe=orange!65!black,
+      fonttitle=\bfseries\small\sffamily,
+      title={My bullets\if\relax\detokenize{#1}\relax\else: \normalfont\small #1\fi},
+      left=4pt, right=4pt, top=2pt, bottom=2pt,
+      before upper={\normalfont\small},
+      before skip=4pt, after skip=6pt]%
+    \begin{itemize}[leftmargin=*, itemsep=1pt, topsep=1pt]%
+  }{\end{itemize}\end{tcolorbox}}
+\else
+  \excludecomment{bullets}
+\fi
+
+\endinput

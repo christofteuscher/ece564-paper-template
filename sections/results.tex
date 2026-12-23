@@ -1,0 +1,74 @@
+% W3: the key figure with a take-home caption (the reason behind the pattern,
+% not a description of it). Vector graphics or print resolution; readable
+% labels with units; meaning not carried by color alone; alt text.
+% W5: results around this figure; at least one result compared with a
+% baseline; sensible precision and uncertainty; every claim linked to a
+% figure or table in the claims ledger. No invented data and no placeholder
+% results: without results yet, report pilot data from your own runs.
+% Recipes adapted, with permission, from John Lipor's research paper template.
+
+\section{Results}
+
+\begin{recipe}[Results (W5): the map]
+Each paragraph answers one question and supports one item of your
+contributions list. Start with the main comparison around your key figure;
+then, if you have them, an ablation that shows which part of your design
+matters and a robustness or second-benchmark result. A figure that supports
+no contribution either earns a contribution or goes.
+\end{recipe}
+
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=\linewidth, alt={Describe what the figure shows
+  %   and its main message}]{key_figure}
+  \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering\textit{[W3: key figure]}}}
+  \caption{\textit{[Take-home message: what the figure shows and why.]}}
+  \label{fig:key}
+\end{figure}
+
+\begin{recipe}[Main result, 3 to 5 sentences per figure or table]
+S1, pointer and claim together: ``Fig.~\ref{fig:key} shows that [claim].''
+Never ``see Fig.~3'' without saying what it shows.
+
+S2: the most important number, against the baseline, with its uncertainty:
+``2.10 versus 0.62 µJ per inference'', not ``significantly better''.
+
+S3, the reason: ``This is because [mechanism from the methods section].''
+Every results paragraph explains, not only describes.
+
+S4 (optional): where the effect is smaller or absent, and why. If a
+difference lies within the error bars, say so.
+\end{recipe}
+
+\begin{bullets}[Main result]
+  \item % the claim this figure supports
+  \item % the key number vs. the baseline, with uncertainty
+  \item % why: the mechanism
+  \item % where it holds less well
+\end{bullets}
+
+\textit{[W5: results. Refer to Fig.~\ref{fig:key}.]}
+
+\begin{recipe}[Ablation or robustness, 3 sentences per test]
+Show which design choice matters, or how the result changes when a condition
+changes. Common tests: remove one component, vary one parameter, use data
+that violates an assumption.
+
+S1: what you vary and why it matters.
+
+S2: the result, as a number.
+
+S3: what it means for the design.
+
+Report negative
+results plainly: ``Under [condition], [design] performs like [baseline]; this
+is expected because [reason].''
+\end{recipe}
+
+\begin{bullets}[Ablation or robustness]
+  \item % what is varied and why
+  \item % result, as a number
+  \item % what it means for the design
+\end{bullets}
+
+\textit{[Ablation or robustness.]}

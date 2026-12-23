@@ -1,0 +1,113 @@
+% W4: from your F8 research plan and your actual code, configuration, or
+% setup. Detailed enough to replicate; justify each design choice; every
+% parameter in the check table (appendices/assignment_records.tex) with its
+% source; planned work clearly marked as planned; code and data availability.
+% Save the AI draft as sections/methods_ai_v0.tex before editing.
+% Rename the section if your venue expects another name, for example
+% "Proposed Architecture" followed by "Experimental Setup".
+% Recipes adapted, with permission, from John Lipor's research paper template.
+
+\section{Methods}
+
+\begin{recipe}[Methods (W4): the map]
+The test is replication: someone in your field could rebuild what you did
+from this section. Usually: an overview of your approach; one subsection per
+key component; the assumptions it relies on; the experimental setup. Open
+each part with its purpose (``To [goal], we [procedure]''), then the details.
+Justify every design choice. Every number comes from your code,
+configuration, or a datasheet and goes into the parameter check table; the
+AI draft does not get to supply any.
+\end{recipe}
+
+\begin{recipe}[Overview, 3 to 5 sentences]
+The reader's mental model before the details. S1: what you propose and how it
+works, in one clause. S2: inputs and outputs in plain language. S3: the main
+steps, one level above the details (``first..., then..., finally...''). S4:
+point to the block diagram or algorithm. S5 (optional): the main parameters
+and how to choose them. Use the name of your design throughout, not ``the
+proposed method''.
+\end{recipe}
+
+\begin{bullets}[Overview]
+  \item % what it is and how it works, one clause
+  \item % inputs and outputs
+  \item % main steps; pointer to the figure or algorithm
+\end{bullets}
+
+\textit{[Overview.]}
+
+\subsection{\textit{[Key Component 1]}}
+
+\begin{recipe}[Key component, 4 to 6 sentences; repeat per component]
+S1, the purpose: what problem this component solves. S2: what it is, with a
+figure, an equation, or a precise description. S3 and S4: why it is the right
+choice here, and what you considered instead. S5 (optional): a special case or
+the link to the closest prior design. At most one heavy equation per
+subsection; prose carries the argument.
+\end{recipe}
+
+\begin{bullets}[Component 1]
+  \item % purpose
+  \item % what it is (figure, equation, description)
+  \item % why this choice, and the alternative you rejected
+\end{bullets}
+
+\textit{[Component 1.]}
+
+\subsection{Assumptions}
+
+\begin{recipe}[Assumptions, one paragraph]
+Reviewers cite an unjustified assumption as a fundamental weakness, and an
+assumption the experiments quietly violate as a worse one. For each
+assumption, say what it means in practice, when it holds and when it fails,
+whether others make it (cite them), and what happens to your result if it
+fails. An assumption that can fail belongs in the limitations (W7) too.
+\end{recipe}
+
+\begin{bullets}[Assumptions]
+  \item % assumption 1: what it means; when it holds and fails
+  \item % what happens to the result if it fails
+\end{bullets}
+
+\textit{[Assumptions.]}
+
+\subsection{Experimental Setup}
+
+\begin{recipe}[Experimental setup, short run-in paragraphs]
+Everything needed to understand and repeat the experiments, with bold run-in
+headings so a reviewer can find each part.
+
+Benchmarks or datasets: name and cite each one, with its key parameters.
+
+Baselines: name and cite each one and say why it is the right comparison
+(F8 evaluation table); run it under the same conditions as yours, or say
+where it differs.
+
+Metrics: what you measure, and which direction is better.
+
+Implementation: tools, versions, settings, and how you chose them; every
+value in the parameter check table.
+
+Repetitions: how many runs or seeds, and what the error bars mean (standard
+deviation or standard error). A single run is weak evidence.
+
+Availability: where the code and data are.
+\end{recipe}
+
+\begin{bullets}[Setup]
+  \item % benchmarks or datasets
+  \item % baselines and why they are fair
+  \item % metrics
+  \item % implementation; number of runs
+\end{bullets}
+
+\textbf{Benchmarks.} \textit{[\dots]}
+
+\textbf{Baselines.} \textit{[\dots]}
+
+\textbf{Metrics.} \textit{[\dots]}
+
+\textbf{Implementation.} \textit{[\dots]}
+
+% Code and data availability (W4), e.g.:
+% The code and data are available at \url{https://github.com/...}.

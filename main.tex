@@ -1,0 +1,175 @@
+% ECE 564 research paper: course template, Winter 2027 (IEEE conference format)
+%
+% W1: if your target venue uses another template, add its files to this
+% repository, move your sections and the course appendices into it, and keep the
+% \ifcoursematerial switch below. Keep the page limit of the venue.
+%
+%   W1  appendices/my_material.tex: contribution statement, section plan,
+%       freewrite, AI zero draft (sections/story_ai_v0.tex) and its prompt
+%   W2  sections/introduction.tex (the paper's story, first draft); claims ledger
+%   W3  key figure (figures/), caption in sections/results.tex
+%   W4  sections/methods.tex        W5  sections/results.tex
+%   W6  sections/introduction.tex, sections/related_work.tex
+%   W7  sections/discussion.tex     W8  title, abstract; complete draft
+%   W9  whole paper revised; response letter in appendices/assignment_records.tex
+%
+% Bibliography: exactly one, built from references.bib. Export the Zotero
+% collection for this paper with Better BibTeX and commit it here, replacing
+% references.bib, whenever it changes.
+%
+% Recipes and bullets: every section file has teal "Recipe" boxes that say what
+% each paragraph is for, and orange "My bullets" boxes for your own notes on
+% that paragraph. Write the bullets first; an AI tool may draft prose from them
+% (and from My material). Keep the bullets: they are your input and are graded
+% with the prose. See course.sty. The recipes are adapted, with permission, from
+% John Lipor's research paper template (Portland State University).
+%
+% Tracked edits: save each AI draft unchanged as sections/NAME_ai_v0.tex before
+% you edit sections/NAME.tex. latexmkrc writes sections/NAME_ai_v0_diff.tex on
+% every compile; show it with \trackededits{NAME_ai_v0} in
+% appendices/tracked_edits.tex.
+
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% Course material (My material, records, tracked edits, AI-use log) is printed
+% after the references for grading. Set to \coursematerialfalse for a version
+% you submit to the venue; that also hides the recipe and bullets boxes.
+\newif\ifcoursematerial
+\coursematerialtrue
+
+% Recipe boxes (guidance) and My bullets boxes (your notes). Keep both true
+% while you write; set both to false to check the page limit.
+\newif\ifshowrecipes
+\showrecipestrue
+\newif\ifshowbullets
+\showbulletstrue
+\usepackage{course}
+
+% --------------------------------------------- tracked edits (do not change)
+\providecommand{\DIFadd}[1]{{\protect\color{blue}\uline{#1}}}
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}}
+\providecommand{\DIFaddbegin}{}\providecommand{\DIFaddend}{}
+\providecommand{\DIFdelbegin}{}\providecommand{\DIFdelend}{}
+\providecommand{\DIFmodbegin}{}\providecommand{\DIFmodend}{}
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}}\providecommand{\DIFdelFL}[1]{\DIFdel{#1}}
+\providecommand{\DIFaddbeginFL}{}\providecommand{\DIFaddendFL}{}
+\providecommand{\DIFdelbeginFL}{}\providecommand{\DIFdelendFL}{}
+\newcommand{\trackededits}[1]{%
+  \subsection*{\texttt{\detokenize{#1}} to final text}
+  \begingroup
+    \renewenvironment{recipe}[1][]{\setbox0\vbox\bgroup}{\egroup}%
+    \renewenvironment{bullets}[1][]{\setbox0\vbox\bgroup\begin{itemize}}{\end{itemize}\egroup}%
+    \renewcommand{\section}[1]{\par\noindent\textbf{##1}\par}%
+    \renewcommand{\subsection}[1]{\par\noindent\textit{##1}\par}%
+    \InputIfFileExists{sections/#1_diff.tex}{}{%
+      \textit{No diff found for \detokenize{#1}. Check that
+      sections/\detokenize{#1}.tex and the final section file both exist,
+      then recompile.}}%
+  \endgroup}
+
+\begin{document}
+
+% W8: choose the title from at least 10 candidates (list them in
+% appendices/assignment_records.tex). About 10 to 12 words: a concrete noun
+% phrase that names the method or the central result, not just the problem.
+% Example: "Keeping Weights Close: Near-Memory Spiking Inference Cuts
+% Keyword-Spotting Energy 3.4-fold".
+\title{Working Title of Your Paper}
+
+\author{\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{Electrical and Computer Engineering\\
+Portland State University\\
+Portland, OR, USA\\
+your.email@pdx.edu}
+% Add your advisor as a co-author only if that is what you and they agreed.
+}
+
+\maketitle
+
+% W8: within the venue's word limit; must make sense on its own. Mark its
+% parts with LaTeX comments (e.g. % CONTEXT, % GAP, % APPROACH, % RESULT).
+\begin{abstract}
+\begin{recipe}[Abstract (W8), 5 to 7 sentences within the venue's word limit]
+A summary that stands on its own. Reviewers read it first and often last, so
+every sentence has a job.
+
+S1 (context): the setting and why it matters, in terms a reader outside your
+subfield follows.
+
+S2 (gap): why the current approach falls short. Name the failure: not
+``limitations exist'' but ``[approach] fails when [condition] because
+[reason]''.
+
+S3 (this paper): ``We [propose/show/measure] [what].''
+
+S4 (key insight): why your approach works; the property of the problem it
+uses. Often the most important sentence.
+
+S5 (main result): the number, the metric, the baseline, and the conditions,
+for example ``in simulation'' or ``on [dataset]''.
+
+S6 (second result or limit, optional): a second finding, or where the result
+holds less well.
+
+S7 (implication, optional): what the result makes possible.
+
+Every claim here must appear in the paper (W8 claims check). Shortening drops
+qualifiers first; keep the ones that keep a claim true. Do not open with ``In
+this paper''.
+\end{recipe}
+
+\begin{bullets}[Abstract]
+  \item % S1 context
+  \item % S2 gap
+  \item % S3 this paper
+  \item % S4 key insight
+  \item % S5 main result: number, metric, baseline, conditions
+\end{bullets}
+
+\textit{[W8: abstract.]}
+\end{abstract}
+
+\begin{IEEEkeywords}
+keyword one, keyword two, keyword three
+\end{IEEEkeywords}
+
+\input{sections/introduction}    % W2 draft, W6 final, revisited in W9
+\input{sections/related_work}    % W6
+\input{sections/methods}         % W4
+\input{sections/results}         % W3 figure, W5
+\input{sections/discussion}      % W7
+
+% Disclose AI use as your venue requires. IEEE asks for it here.
+\section*{Acknowledgment}
+\textit{[Funding, help received, and AI disclosure, e.g. ``The author used
+[tool, version] to draft parts of Sections~II and IV from the author's notes
+and to check the text for style; all content was verified by the author.'']}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\ifcoursematerial
+  \clearpage
+  \onecolumn
+  % GitHub Actions fills in the commit this PDF was built from.
+  \providecommand{\commitinfo}{local build, not from GitHub}
+  \noindent\textit{Course material. PDF built from commit \commitinfo.}\par
+  \appendices
+  \input{appendices/my_material}
+  \input{appendices/assignment_records}
+  \input{appendices/tracked_edits}
+  \input{appendices/ai_use_log}
+\fi
+
+\end{document}

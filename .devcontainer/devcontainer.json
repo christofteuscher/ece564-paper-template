@@ -1,0 +1,16 @@
+{
+  "name": "ECE 564 paper (LaTeX)",
+  "image": "texlive/texlive:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": ["James-Yu.latex-workshop"],
+      "settings": {
+        "latex-workshop.latex.recipe.default": "latexmk",
+        "latex-workshop.latex.autoBuild.run": "onSave",
+        "latex-workshop.view.pdf.viewer": "tab",
+        "latex-workshop.latex.rootFile.doNotPrompt": true,
+        "latex-workshop.latex.rootFile.useSubFile": false
+      }
+    }
+  }
+}
