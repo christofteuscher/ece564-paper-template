@@ -34,6 +34,10 @@ Before you edit an AI draft, save it unchanged as `sections/NAME_ai_v0.tex` and 
 
 Export the Zotero collection for this paper with Better BibTeX as `references.bib` in this repository. On your own computer, choose **Keep updated** and export straight into your clone, so the file follows your library; in a codespace, upload the exported file (drag it into the file list) whenever the collection changes. Commit it like any other file.
 
+## Who can see your paper
+
+Your repository is private: only you, your advisor, and I can see it. GitHub states that it does not use the content of private repositories to train AI models. Copilot is different: if you use Copilot, GitHub uses your prompts and its suggestions, which can contain your text, for training by default on personal accounts. If you use Copilot on your paper, turn this off in your GitHub settings ("Allow GitHub to use my data for AI model training"). The same rule applies as for any AI tool: check its data settings before you give it unpublished work. If you would rather not keep unpublished text on GitHub between deadlines, write on your own computer and push before each deadline.
+
 ## What not to put here
 
 Nothing export-controlled, nothing under an NDA, and no data you are not allowed to share with your advisor and me. Keep large data sets and code in your research repository and link to them.
