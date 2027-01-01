@@ -1,0 +1,29 @@
+name: Ready for grading
+description: Tell me that a module, or a revision of it, is finished and pushed.
+title: "Ready for grading: W"
+assignees:
+  - christofteuscher
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Push your work first. I grade the state of your repository at the moment you open this issue. My feedback comes as a comment on this issue.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10]
+    validations:
+      required: true
+  - type: dropdown
+    id: round
+    attributes:
+      label: Submission
+      options: [First submission, Revision 1, Revision 2, Revision 3, Revision 4, Revision 5]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything I should know? (optional)
+      description: For a revision, say briefly what you changed in response to my feedback.

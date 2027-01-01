@@ -1,12 +1,11 @@
 # ECE 564 paper template (Winter 2027)
 
-Your paper for ECE 564 lives in a private GitHub repository that you create from this template. You write it on your own computer or in the browser, and every push builds the PDF for you. I grade what is in your repository at each deadline.
+Your paper for ECE 564 lives in a private GitHub repository that you create from this template. You write it on your own computer or in the browser, and every push builds the PDF for you. There is nothing to upload on Canvas: when a module is done, you tell me in your repository (see "When a module is done").
 
 ## Set up your repository (W1)
 
 1. Click **Use this template**, then **Create a new repository**. Name it `ece564-paper-<lastname>` (for example `ece564-paper-hawkins`), and choose **Private**.
 2. In the new repository, go to **Settings, Collaborators**, and add `christofteuscher` and your research advisor.
-3. Paste the repository URL into your W1 submission on Canvas.
 
 ## Write
 
@@ -25,6 +24,12 @@ Your commit history is part of your process evidence, so commit often. Do not re
 ## The PDF
 
 Every push to `main` builds the paper on GitHub. The latest PDF is on the `pdf` branch, at `https://github.com/<you>/ece564-paper-<lastname>/blob/pdf/main.pdf`; send that link to your advisor. A green check next to a commit means it compiled; a red X means it did not, and the build log (click the X) says why.
+
+## When a module is done
+
+Push your work, then open an issue: **Issues, New issue, Ready for grading**. Choose the module (W1 to W10) and whether it is your first submission or a revision, and add a note if there is something I should know. Change the title to match, for example "Ready for grading: W4". I grade your repository as it is at that moment, and my feedback comes as a comment on the issue, so you get a notification. For a revision, push your changes and open a new Ready for grading issue; say briefly what you changed.
+
+Open the issue by the module's due date on Canvas. You can keep working on the next module right away; later pushes do not change what I grade.
 
 ## Tracked edits
 
